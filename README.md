@@ -1,2 +1,20 @@
-# Combat-lab
-Z Route squad builder, upgrade optimizer and combat analysis toolkit.
+# Combat Lab — v2.0 alpha
+Frozen data baseline: v1.5 (2026-11-29), plus v1.6 candidate scoring. No mandatory screenshot prerequisites.
+
+## Start
+This is a static browser app, not a hosted service. Unzip the public app, keep index.html, app.js and catalog.js together, and open index.html in a desktop browser (or serve the folder from an HTTP static server). If local file restrictions prevent it, host it using GitHub Pages or another static host. No backend or build step. The standalone HTML preview embeds the same initial catalog and JS; do not assume iOS Files preview executes JavaScript. Use a normal browser/hosted URL for reliable access. Local storage is best-effort per origin/browser. Export profiles and catalog changes regularly; moving origins/devices requires import. No accounts or automatic synchronization.
+
+## Player setup
+Public application starts with a blank player. Go to Data → Import profile and choose a private profile JSON if supplied. For a new player, enter build details and resource counts manually. Blank is unknown. Duplicate a build before editing hypothetical configurations. Compare selects the reference build and shows level differences and exact documented progression curves. Observed hero attributes/power are manually entered snapshots, never projected totals. The tracker is per build and does not auto-complete on planning. Optimizer filters quotes to exact starting state and any documented context, then selects a feasible subset using editable subjective weights. No enforced personal shard order; choose manually if desired. Plans create copies and deduct the selected costs from their copy only. It is not a game integration.
+
+## Data maintenance
+Data → Add a transition observation supports new quotes (including unknown costs), source, confidence and user-defined priorities. Data → Export catalog gives JSON. Data → Import catalog replaces the catalog only; profile values are not overwritten. Advanced JSON editor supports new fields, curve records and multiple costs. Preserve prior catalog versions separately. `catalog.json` is the editable baseline; `catalog.js` is its browser bundle. To publish a new baseline, regenerate catalog.js from catalog.json (`python bundle_catalog.py`) before deploying. Local catalog changes do not automatically update the hosted source or other players. New teammates do not receive existing private profiles. Do not commit or upload private profiles to the public site.
+
+## Deployment
+Create a GitHub repository, upload ONLY files in the public package, enable Pages publishing from the chosen branch/root, and open the resulting URL. The repository and Pages setup are not created by this package. If you choose to publish the game catalog, confirm permission for any third-party client-derived data first. The default catalog contains source-attributed limited observations, not a full game database. Public catalog includes conditional quotes derived from the initial Warrior evidence but no player inventory, battle reports, identity or personal tracker.
+
+## Scope and limitations
+86 initial editable progression fields plus squad and observed stat fields, 25 exact-level curves, 15 initial costed actions. Five Warrior heroes supported as named fields; other factions and free-form formation UI not implemented. The private profile retains all 98 Revision 8 tracker entries (27 completed); later manual changes in the old chat are not included. Selected gear and skill costs are exact one-step quotes only; research cost context is conservative and rounded. Bulwark higher-star curves are client-derived. No inferred unknown costs, no simulated combat damage, no full progression path search, no live game connection. All optimizer scores are qualitative. Imported data is user-controlled and may contain mistakes; check against game. The existing project files remain unchanged.
+
+## Validation
+Chromium headless mobile-size DOM smoke test: profile import, tracker count, default optimizer four actions (40,300 books, 12,000 chips, 90 parts), hypothetical build creation, comparison, catalog validation. No page errors. Browser environment blocked direct file/HTTP navigation; test ran embedded document with storage unavailable, so real hosted persistence and iPhone execution remain unverified.
