@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.0-baseline",
+  "version": "2.3.1",
   "fields": {
     "Arnold.stars": {
       "label": "Arnold stars",
@@ -183,7 +183,7 @@
       "category": "Gear"
     },
     "Monroe.rifleSegment": {
-      "label": "Monroe rifle promotion (1\u2605 segment index)",
+      "label": "Monroe rifle promotion (1★ segment index)",
       "category": "Gear"
     },
     "Carter.remaining": {
@@ -417,12 +417,72 @@
     "Lucian.observedDEF": {
       "label": "Lucian observed DEF (manual snapshot)",
       "category": "Observed stats"
+    },
+    "fighter.atkConversion": {
+      "label": "Fighter ATK conversion %",
+      "category": "Fighter snapshots"
+    },
+    "fighter.defConversion": {
+      "label": "Fighter DEF conversion %",
+      "category": "Fighter snapshots"
+    },
+    "fighter.hpConversion": {
+      "label": "Fighter HP conversion %",
+      "category": "Fighter snapshots"
+    },
+    "fighter.observedATK": {
+      "label": "Observed fighter raw ATK",
+      "category": "Fighter snapshots"
+    },
+    "fighter.observedDEF": {
+      "label": "Observed fighter raw DEF",
+      "category": "Fighter snapshots"
+    },
+    "fighter.observedHP": {
+      "label": "Observed fighter raw HP",
+      "category": "Fighter snapshots"
+    },
+    "fighter.observedPower": {
+      "label": "Observed fighter power",
+      "category": "Fighter snapshots"
+    },
+    "fighter.promotionXP": {
+      "label": "Current promotion EXP",
+      "category": "Fighter snapshots"
+    },
+    "fighter.promotionXPRequired": {
+      "label": "EXP required for next promotion",
+      "category": "Fighter snapshots"
+    },
+    "wingman.Cataclysm": {
+      "label": "Cataclysm owned stars",
+      "category": "Wingmen"
+    },
+    "wingman.Warcry": {
+      "label": "Warcry owned stars",
+      "category": "Wingmen"
+    },
+    "wingman.active.entry": {
+      "label": "Entry active wingman code",
+      "category": "Wingman loadout"
+    },
+    "wingman.active.attack": {
+      "label": "Attack active wingman code",
+      "category": "Wingman loadout"
+    },
+    "wingman.active.support": {
+      "label": "Support active wingman code",
+      "category": "Wingman loadout"
+    },
+    "wingman.active.defense": {
+      "label": "Defense active wingman code",
+      "category": "Wingman loadout"
     }
   },
   "actions": [
     {
       "id": "26e",
-      "name": "Lucian Stun Gun 14\u219215",
+      "name": "Lucian Stun Gun 14→15",
       "category": "Skills",
       "cost": {
         "books": 4800
@@ -432,7 +492,7 @@
         1,
         0
       ],
-      "benefit": "254.22\u2192259.92% ATK radiation; +2.24% coefficient",
+      "benefit": "254.22→259.92% ATK radiation; +2.24% coefficient",
       "evidence": "verified",
       "field": "Lucian.skill1",
       "fromValue": 14,
@@ -444,7 +504,7 @@
     },
     {
       "id": "M29",
-      "name": "Monroe Strong Reinforcement 28\u219229",
+      "name": "Monroe Strong Reinforcement 28→29",
       "category": "Skills",
       "cost": {
         "books": 22500
@@ -454,7 +514,7 @@
         1,
         0
       ],
-      "benefit": "281.16\u2192286.22% ATK radiation; +1.80% coefficient",
+      "benefit": "281.16→286.22% ATK radiation; +1.80% coefficient",
       "evidence": "verified",
       "field": "Monroe.skill2",
       "fromValue": 28,
@@ -466,7 +526,7 @@
     },
     {
       "id": "A23",
-      "name": "Arnold Field Support 22\u219223",
+      "name": "Arnold Field Support 22→23",
       "category": "Skills",
       "cost": {
         "books": 13000
@@ -476,7 +536,7 @@
         5,
         0
       ],
-      "benefit": "27.6\u219227.9% physical mitigation",
+      "benefit": "27.6→27.9% physical mitigation",
       "evidence": "verified",
       "field": "Arnold.skill2",
       "fromValue": 22,
@@ -488,7 +548,7 @@
     },
     {
       "id": "12",
-      "name": "Arnold vest 39\u219240",
+      "name": "Arnold vest 39→40",
       "category": "Gear",
       "cost": {
         "gear": 8500,
@@ -533,7 +593,7 @@
     },
     {
       "id": "15",
-      "name": "Carter 5\u2605",
+      "name": "Carter 5★",
       "category": "Stars",
       "cost": {
         "shards": 100
@@ -543,7 +603,7 @@
         3,
         1
       ],
-      "benefit": "Hawkeye star ATK bonus 3\u21926%; new cap expected",
+      "benefit": "Hawkeye star ATK bonus 3→6%; new cap expected",
       "evidence": "verified cost / skill preview",
       "field": "Carter.stars",
       "fromValue": 4,
@@ -555,7 +615,7 @@
     },
     {
       "id": "20",
-      "name": "Dirk 4\u2605",
+      "name": "Dirk 4★",
       "category": "Stars",
       "cost": {
         "shards": 300
@@ -600,7 +660,7 @@
     },
     {
       "id": "FM",
-      "name": "Tactical Missile 6\u21927",
+      "name": "Tactical Missile 6→7",
       "category": "Components",
       "cost": {
         "missile": 3
@@ -620,7 +680,7 @@
     },
     {
       "id": "FB",
-      "name": "Battery Pack 6\u21927",
+      "name": "Battery Pack 6→7",
       "category": "Components",
       "cost": {
         "battery": 3
@@ -640,7 +700,7 @@
     },
     {
       "id": "FI",
-      "name": "Infrared Detector 6\u21927",
+      "name": "Infrared Detector 6→7",
       "category": "Components",
       "cost": {
         "infrared": 3
@@ -660,7 +720,7 @@
     },
     {
       "id": "FR",
-      "name": "Recon Aircraft III 1\u21922\u2605",
+      "name": "Recon Aircraft III 1→2★",
       "category": "Wingman",
       "cost": {
         "recon": 2
@@ -680,7 +740,7 @@
     },
     {
       "id": "R09",
-      "name": "Weapon Training VII 4\u21925",
+      "name": "Weapon Training VII 4→5",
       "category": "Research",
       "cost": {
         "oil": 18,
@@ -706,7 +766,7 @@
     },
     {
       "id": "R10",
-      "name": "Defense Training VII 4\u21925",
+      "name": "Defense Training VII 4→5",
       "category": "Research",
       "cost": {
         "oil": 18,
@@ -732,7 +792,7 @@
     },
     {
       "id": "R11",
-      "name": "Advanced Armor VII 4\u21925",
+      "name": "Advanced Armor VII 4→5",
       "category": "Research",
       "cost": {
         "oil": 18,
@@ -755,6 +815,187 @@
         "research.SS04": 9
       },
       "source": "RESEARCH_DATA_v1.1.json, observed_next; historical rounded quote, conservative context match"
+    },
+    {
+      "id": "rifle-segment-2",
+      "name": "UR rifle 1★ segment 2 → 3",
+      "category": "Gear",
+      "cost": {
+        "gear": 16000,
+        "gold": 200,
+        "oil": 30
+      },
+      "utility": [
+        5,
+        1,
+        0
+      ],
+      "benefit": "+231 base ATK; +31 DEF; +0.27 pp ATK; +0.54 pp crit",
+      "evidence": "verified",
+      "field": "Monroe.rifleSegment",
+      "fromValue": 2,
+      "toValue": 3,
+      "requires": {
+        "Monroe.rifle": 40
+      },
+      "source": "Verified Nov 29–30 rifle promotion preview; endpoint star not confirmed"
+    },
+    {
+      "id": "rifle-segment-3",
+      "name": "UR rifle 1★ segment 3 → 4",
+      "category": "Gear",
+      "cost": {
+        "gear": 16000,
+        "gold": 200,
+        "oil": 30
+      },
+      "utility": [
+        5,
+        1,
+        0
+      ],
+      "benefit": "+230 base ATK; +31 DEF; +0.24 pp ATK; +0.48 pp crit",
+      "evidence": "verified",
+      "field": "Monroe.rifleSegment",
+      "fromValue": 3,
+      "toValue": 4,
+      "requires": {
+        "Monroe.rifle": 40
+      },
+      "source": "Verified Nov 29–30 rifle promotion preview; endpoint star not confirmed"
+    },
+    {
+      "id": "F100-1",
+      "name": "Sky Fighter 100 stage 1 → 2",
+      "category": "Fighter",
+      "field": "fighter.stage",
+      "fromValue": 1,
+      "toValue": 2,
+      "requires": {
+        "fighter.level": 100
+      },
+      "cost": {
+        "chips": 12000,
+        "parts": 100
+      },
+      "utility": [
+        4,
+        4,
+        0
+      ],
+      "benefit": "+520 raw ATK; +104 raw DEF; +20,786 raw HP; observed configuration",
+      "evidence": "verified preview",
+      "source": "Nov 30 fighter stage preview"
+    },
+    {
+      "id": "wing-Vanguard-0",
+      "name": "Vanguard 0★ → 1★",
+      "category": "Wingmen",
+      "field": "wingman.Vanguard",
+      "fromValue": 0,
+      "toValue": 1,
+      "requires": {
+        "wingman.active.entry": 1
+      },
+      "cost": {
+        "wingmanCopies.Vanguard": 1
+      },
+      "utility": [
+        1,
+        7,
+        0
+      ],
+      "benefit": "Shield 200K → 400K",
+      "evidence": "verified cost and effect",
+      "source": "Nov 29–30 wingman screenshots; utility heuristic"
+    },
+    {
+      "id": "wing-Bulwark-0",
+      "name": "Bulwark 0★ → 1★",
+      "category": "Wingmen",
+      "field": "wingman.Bulwark",
+      "fromValue": 0,
+      "toValue": 1,
+      "requires": {
+        "wingman.active.defense": 4
+      },
+      "cost": {
+        "wingmanCopies.Bulwark": 1
+      },
+      "utility": [
+        1,
+        8,
+        0
+      ],
+      "benefit": "All Warrior DEF 8.5 → 13%",
+      "evidence": "verified cost and effect",
+      "source": "Nov 29–30 wingman screenshots; utility heuristic"
+    },
+    {
+      "id": "wing-Bulwark-1",
+      "name": "Bulwark 1★ → 2★",
+      "category": "Wingmen",
+      "field": "wingman.Bulwark",
+      "fromValue": 1,
+      "toValue": 2,
+      "requires": {
+        "wingman.active.defense": 4
+      },
+      "cost": {
+        "wingmanCopies.Bulwark": 2
+      },
+      "utility": [
+        1,
+        8,
+        0
+      ],
+      "benefit": "Additional frontline DEF 15 → 30%",
+      "evidence": "verified cost and effect",
+      "source": "Nov 29–30 wingman screenshots; utility heuristic"
+    },
+    {
+      "id": "wing-Cataclysm-0",
+      "name": "Cataclysm 0★ → 1★",
+      "category": "Wingmen",
+      "field": "wingman.Cataclysm",
+      "fromValue": 0,
+      "toValue": 1,
+      "requires": {
+        "wingman.active.attack": 5
+      },
+      "cost": {
+        "wingmanCopies.Cataclysm": 1
+      },
+      "utility": [
+        5,
+        1,
+        0
+      ],
+      "benefit": "Warrior ATK 3 → 5% for 3s",
+      "evidence": "verified cost and effect",
+      "source": "Nov 29–30 wingman screenshots; utility heuristic"
+    },
+    {
+      "id": "wing-Warcry-0",
+      "name": "Warcry 0★ → 1★",
+      "category": "Wingmen",
+      "field": "wingman.Warcry",
+      "fromValue": 0,
+      "toValue": 1,
+      "requires": {
+        "wingman.active.support": 6
+      },
+      "cost": {
+        "wingmanCopies.Warcry": 1
+      },
+      "utility": [
+        6,
+        2,
+        0
+      ],
+      "benefit": "Backline Warrior damage 4 → 7% for 3s",
+      "evidence": "verified cost and effect",
+      "source": "Nov 29–30 wingman screenshots; utility heuristic"
     }
   ],
   "curves": {
@@ -982,7 +1223,7 @@
           16
         ]
       },
-      "source": "Fighter v1.1; Bulwark 7\u201310 client-derived; other listed curves observed"
+      "source": "Fighter v1.1; Bulwark 7–10 client-derived; other listed curves observed"
     },
     "wingman.Bulwark": {
       "levels": [
@@ -1026,7 +1267,7 @@
           60
         ]
       },
-      "source": "Fighter v1.1; Bulwark 7\u201310 client-derived; other listed curves observed"
+      "source": "Fighter v1.1; Bulwark 7–10 client-derived; other listed curves observed"
     },
     "wingman.Recon Aircraft III": {
       "levels": [
@@ -1057,7 +1298,7 @@
           22
         ]
       },
-      "source": "Fighter v1.1; Bulwark 7\u201310 client-derived; other listed curves observed"
+      "source": "Fighter v1.1; Bulwark 7–10 client-derived; other listed curves observed"
     },
     "wingman.Skyhunter": {
       "levels": [
@@ -1101,7 +1342,7 @@
           3
         ]
       },
-      "source": "Fighter v1.1; Bulwark 7\u201310 client-derived; other listed curves observed"
+      "source": "Fighter v1.1; Bulwark 7–10 client-derived; other listed curves observed"
     },
     "research.SS01": {
       "levels": [
@@ -1672,6 +1913,75 @@
         ]
       },
       "source": "Research v1.1 screenshot curves"
+    },
+    "Monroe.rifleSegment": {
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "series": {
+        "base ATK": [
+          4185,
+          4415,
+          4646,
+          4876
+        ],
+        "base DEF": [
+          558,
+          588,
+          619,
+          650
+        ],
+        "ATK pp": [
+          9.56,
+          9.8,
+          10.07,
+          10.31
+        ],
+        "crit pp": [
+          18.52,
+          19,
+          19.54,
+          20.02
+        ]
+      },
+      "source": "Verified UR rifle 1★ segment observations and next preview, Nov 29–30; segment 4 is preview, not confirmed 2★ endpoint"
+    },
+    "wingman.Cataclysm": {
+      "levels": [
+        0,
+        1
+      ],
+      "series": {
+        "atk_pct": [
+          3,
+          5
+        ],
+        "extra_targets": [
+          1,
+          1
+        ]
+      },
+      "source": "Verified Warrior Cataclysm Nov 29–30; 3s after bombing"
+    },
+    "wingman.Warcry": {
+      "levels": [
+        0,
+        1
+      ],
+      "series": {
+        "backline_dmg_pct": [
+          4,
+          7
+        ],
+        "enemy_battle_skill_reduction_pct": [
+          3,
+          3
+        ]
+      },
+      "source": "Verified Warrior Warcry Nov 29–30; 3s after bombing"
     }
   },
   "resourceKeys": [
@@ -1688,7 +1998,11 @@
     "recon",
     "food",
     "metal",
-    "data"
+    "data",
+    "wingmanCopies.Vanguard",
+    "wingmanCopies.Bulwark",
+    "wingmanCopies.Cataclysm",
+    "wingmanCopies.Warcry"
   ],
   "weights": {
     "Balanced": [
@@ -1712,5 +2026,26 @@
       3
     ]
   },
-  "notes": "Partial catalog. Exact matching quotes only; historical rounded costs must be checked. No damage prediction. Utility defaults are subjective and editable. Research cost anchors are conservative exact snapshot matches. Catalog coverage is limited to five Warrior heroes and four equipped wingman types; remaining-shard quotes apply only to exact entered remaining shards. No personal inventory included."
+  "notes": "Partial catalog. Exact matching quotes only; historical rounded costs must be checked. No damage prediction. Utility defaults are subjective and editable. Research cost anchors are conservative exact snapshot matches. Catalog coverage is limited to five Warrior heroes and four equipped wingman types; remaining-shard quotes apply only to exact entered remaining shards. No personal inventory included.",
+  "wingmanCodes": {
+    "1": "Vanguard",
+    "2": "Skyhunter",
+    "3": "Recon Aircraft III",
+    "4": "Bulwark",
+    "5": "Cataclysm",
+    "6": "Warcry"
+  },
+  "fighterStageEffects": [
+    {
+      "level": 100,
+      "from": 1,
+      "to": 2,
+      "delta": {
+        "fighter_atk": 520,
+        "fighter_def": 104,
+        "fighter_hp": 20786
+      },
+      "source": "Nov 30 verified stage preview; raw delta only"
+    }
+  ]
 }
