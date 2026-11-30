@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "zrref",
+      "name": "ZR:Reference",
+      "url": "https://jeffxlabs.github.io/zrouteredemption/",
+      "repository": "https://github.com/JeffxLabs/zrouteredemption",
+      "reuse": "reference-only; permission not established",
+      "family": "jeffxlabs",
+      "type": "client-derived"
+    },
+    {
+      "id": "academy",
+      "name": "Z Route Academy",
+      "url": "https://zroute.dev/",
+      "reuse": "reference-only; permission not established",
+      "family": "academy",
+      "type": "community documented"
+    },
+    {
+      "id": "builder",
+      "name": "Z Route Builder",
+      "url": "https://zroutebuilder.com/guides/",
+      "reuse": "reference-only; permission not established",
+      "family": "unresolved; may share upstream data",
+      "type": "community documented"
+    },
+    {
+      "id": "wiki",
+      "name": "Z Route Wiki",
+      "url": "https://z-route-wiki.com/guides/",
+      "reuse": "reference-only; permission not established",
+      "family": "unresolved",
+      "type": "community documented"
+    },
+    {
+      "id": "guide",
+      "name": "Z Route Guide",
+      "url": "https://zrouteguide.com/guides/",
+      "reuse": "reference-only; permission not established",
+      "family": "unresolved",
+      "type": "community documented"
+    },
+    {
+      "id": "hq",
+      "name": "ZRouteHQ",
+      "url": "https://zroutehq.com/z-route-redemption-mission-readiness-guide/",
+      "reuse": "reference-only; permission not established",
+      "family": "unresolved",
+      "type": "community documented"
+    }
+  ],
+  "records": [
+    {
+      "id": "hero",
+      "title": "Hero roster and progression",
+      "source": "zrref",
+      "url": "https://jeffxlabs.github.io/zrouteredemption/",
+      "tags": "heroes skills stars shards exp faction warrior tactical assault",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "gear",
+      "title": "Hero equipment reference",
+      "source": "academy",
+      "url": "https://zroute.dev/",
+      "tags": "equipment gear rifle vest scope helmet promotion",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "research",
+      "title": "Research tree reference",
+      "source": "zrref",
+      "url": "https://jeffxlabs.github.io/zrouteredemption/",
+      "tags": "research institute technology super soldiers t10 prerequisites",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "fighter",
+      "title": "Fighter and wingman planners",
+      "source": "zrref",
+      "url": "https://jeffxlabs.github.io/zrouteredemption/",
+      "tags": "fighter wingman components promotion amplification",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "combat",
+      "title": "Combat systems reference",
+      "source": "academy",
+      "url": "https://zroute.dev/",
+      "tags": "combat damage morale resistance counters targeting",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "season",
+      "title": "Seasonal guides",
+      "source": "zrref",
+      "url": "https://jeffxlabs.github.io/zrouteredemption/",
+      "tags": "season 1 season 2 radiated land polar storm class virus resistance",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "base",
+      "title": "Base planner and producer ROI",
+      "source": "zrref",
+      "url": "https://jeffxlabs.github.io/zrouteredemption/",
+      "tags": "base building construction unlock economy production",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "soldiers",
+      "title": "Soldier progression guide index",
+      "source": "builder",
+      "url": "https://zroutebuilder.com/guides/",
+      "tags": "soldier troop tier training healing t10",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "alliance",
+      "title": "Alliance guide index",
+      "source": "builder",
+      "url": "https://zroutebuilder.com/guides/",
+      "tags": "alliance garrison reinforcement rally pvp warfare",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "events",
+      "title": "Mission readiness",
+      "source": "hq",
+      "url": "https://zroutehq.com/z-route-redemption-mission-readiness-guide/",
+      "tags": "events mission readiness scoring chest points",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "vs",
+      "title": "Event and strategy guide index",
+      "source": "wiki",
+      "url": "https://z-route-wiki.com/guides/",
+      "tags": "vs event schedule alliance duel",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "economy",
+      "title": "City and resource reference",
+      "source": "academy",
+      "url": "https://zroute.dev/",
+      "tags": "economy food metal oil gathering production survivors vip",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    },
+    {
+      "id": "strategy",
+      "title": "Beginner and hero strategy guides",
+      "source": "guide",
+      "url": "https://zrouteguide.com/guides/",
+      "tags": "strategy beginner shop hero season event",
+      "checked": "2026-11-30",
+      "evidence": "reference pointer",
+      "status": "reference-only",
+      "gameVersion": null
+    }
+  ]
+}
