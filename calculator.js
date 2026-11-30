@@ -4,14 +4,14 @@ const n=x=>typeof x==='number'&&Number.isFinite(x), round=x=>Math.round(x*1e6)/1
 const skill={
  'Arnold.skill2':{star:5,levels:[22,23,30],values:[27.6,27.9,30],metric:'physical mitigation pp',evidence:['verified','verified','client-derived'],source:'SKILL_DATA_v1.3 / IMG_1424'},
  'Monroe.skill2':{star:5,levels:[28,29,30],values:[281.16,286.22,291.28],metric:'radiation ATK coefficient %',evidence:['verified','verified','client-derived'],source:'SKILL_DATA_v1.3 / IMG_1425'},
- 'Lucian.skill1':{star:4,levels:[10,11,14,15],values:[231.42,237.12,254.22,259.92],metric:'radiation ATK coefficient %',evidence:['historical observed','historical observed','verified','verified'],source:'SKILL_CALCULATOR v1.2 / SKILL_DATA_v1.3'}
+ 'Lucian.skill1':{star:4,levels:[14,15],values:[254.22,259.92],metric:'radiation ATK coefficient %',evidence:['verified','verified'],source:'SKILL_CALCULATOR v1.2 / SKILL_DATA_v1.3'}
 };
 const stars={
  'Carter.stars':{levels:[3,5],series:{'Hawkeye star ATK bonus pp':[3,6]},source:'HERO_STAR_ROADMAP v1.0; bonus at star 3 persists at 4',},
  'Dirk.stars':{levels:[1,2,3,4,5],series:{'Modified Grenade star bonus %':[35,75,130,190,265],'Heavy Armor star bonus pp':[3,6,9,12,15],'Iron Will star 4 bonus pp':[null,null,null,20,null]},source:'SKILL_DATA_v1.3 / HERO_STAR_ROADMAP'}
 };
 const gearMilestones={rifle:[['ATK',300],['crit pp',3],['ATK',300],['crit pp',3]],helmet:[['HP',26000],['physical resistance pp',12],['HP',26000],['physical resistance pp',12]],scope:[['ATK',260],['physical and radiation resistance pp each',2.5],['ATK',260],['physical and radiation resistance pp each',2.5]],vest:[['DEF',120],['radiation resistance pp',12],['DEF',120],['radiation resistance pp',12]]};
-const gearItems={R20:[0,2220,256,5.23,0,13,0,0],R40:[0,3480,384,7.8,0,21,0,0],R40P:[0,5305,558,9.56,0,24.52,0,0],H10:[74000,0,96,0,4.08,0,0,0],H30:[132000,0,160,0,6.47,0,12,0],S20:[25600,1540,0,5.23,0,0,6.5,6.5],V20:[38400,0,376,0,5.23,0,0,12]};
+const gearItems={R20:[0,2220,256,5.23,0,13,0,0],R40:[0,3480,384,7.8,0,21,0,0],R40P:[0,5305,558,9.56,0,24.52,0,0],H10:[74000,0,96,0,4.08,0,0,0],H30:[132000,0,160,0,6.47,0,12,0],S11:[19840,1252,0,4.19,0,0,3.1,3.1],S20:[25600,1540,0,5.23,0,0,6.5,6.5],S21:[26240,1572,0,5.37,0,0,6.6,6.6],S40:[38400,2440,0,7.8,0,0,11,11],V20:[38400,0,376,0,5.23,0,0,12],V30:[48000,0,560,0,6.47,0,0,12]};
 const gearMetrics=['HP','ATK','DEF','ATK pp','HP and DEF pp each','crit pp','physical resistance pp','radiation resistance pp'];
 function gearSwap(a,b){if(!gearItems[a]||!gearItems[b]||a[0]!==b[0])return null;return gearMetrics.map((metric,i)=>({metric,from:gearItems[a][i],to:gearItems[b][i],delta:round(gearItems[b][i]-gearItems[a][i]),evidence:'derived from observed item vectors',source:'EQUIPMENT_SWAP_DATA v1.0'}))}
 function milestones(slot,l){if(!gearMilestones[slot]||!Number.isInteger(l)||l<0||l>40)return null;let out={};gearMilestones[slot].forEach(([k,v],i)=>{out[k]=(out[k]||0)+(l>=10*(i+1)?v:0)});return out}
@@ -41,8 +41,10 @@ function quote(c,key,a,b,context={}){
  }
  return {status:missing.length?(steps.length?'partial':'unknown'):'complete',cost,steps,missing}
 }
-function compare(c,ref,active){return Object.entries(c.fields).filter(([k])=>(ref.values[k]??null)!==(active.values[k]??null)).map(([key,f])=>({key,label:f.label,category:f.category,from:ref.values[key]??null,to:active.values[key]??null,effects:effects(c,key,ref.values[key],active.values[key],ref.values),quote:quote(c,key,ref.values[key],active.values[key],ref.values)}))}
+function compare(c,ref,active){return Object.entries(c.fields).filter(([k])=>(ref.values[k]??null)!==(active.values[k]??null)).map(([key,f])=>({key,label:f.label,category:f.category,from:ref.values[key]??null,to:active.values[key]??null,effects:((key.includes('.skill')&&ref.values[key.split('.')[0]+'.stars']!==active.values[key.split('.')[0]+'.stars'])||(key==='fighter.stage'&&ref.values['fighter.level']!==active.values['fighter.level'])||(key==='Monroe.rifleSegment'&&ref.values['Monroe.rifle']!==active.values['Monroe.rifle']))?[]:effects(c,key,ref.values[key],active.values[key],ref.values),quote:quote(c,key,ref.values[key],active.values[key],ref.values)}))}
+const amp={Vanguard:{shield_k:80,reduction_pct:1},Bulwark:{all_def_pct:2,extra_front_def_pct:5},'Recon Aircraft III':{backline_dmg_pct:.6},Skyhunter:{atk_pct:2.55}};
+function wingmanAmp(name,a,b){if(!amp[name]||![a,b].every(v=>Number.isInteger(v)&&v>=0&&v<=5))return [];return Object.entries(amp[name]).map(([metric,v])=>({metric:'Amplification increment: '+metric,from:round(a*v),to:round(b*v),delta:round((b-a)*v),evidence:name==='Bulwark'?'client-derived':'catalog observation / derived',source:'FIGHTER_WINGMAN_DATA v1.1; incremental only, not total buff'}))}
 function conversion(raw,rate){return n(raw)&&n(rate)&&rate>=0&&rate<=1?round(raw*rate):null}
 function researchProgress(values){let levels=Array.from({length:23},(_,i)=>values['research.SS'+String(i+1).padStart(2,'0')]);if(levels.some((v,i)=>!Number.isInteger(v)||v<0||v>(i===22?1:10)))return null;let done=levels.reduce((a,b)=>a+b,0);return {done,max:221,percent:round(done/221*100),to40:Math.max(0,89-done),evidence:'estimated equal-weight level model; not verified game weighting'}}
-const api={effects,quote,compare,conversion,researchProgress,gearSwap,gearItems};if(typeof module!=='undefined')module.exports=api;else root.CombatCalc=api;
+const api={effects,quote,compare,conversion,researchProgress,gearSwap,gearItems,wingmanAmp};if(typeof module!=='undefined')module.exports=api;else root.CombatCalc=api;
 })(typeof window!=='undefined'?window:globalThis);
