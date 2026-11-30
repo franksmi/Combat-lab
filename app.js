@@ -51,7 +51,7 @@ function aiPanel(){return '<section class="card"><h2>Conversational AI · option
 function aiBind(b){
  if(aiBuildId!==b.id){aiMessages=[];aiBuildId=b.id}
  const chat=$('ai-chat'),status=$('ai-status');
- function show(){chat.innerHTML=aiMessages.map(m=>'<div class="preview-box"><strong>'+esc(m.role==='user'?'You':'Combat Lab AI')+'</strong><p style="white-space:pre-wrap">'+(m.role==='assistant'?aiFormat(m.content):esc(m.content))+'</p></div>').join('')}
+ function show(){chat.innerHTML=aiMessages.map(m=>'<div class="preview-box"><strong>'+esc(m.role==='user'?'You':'Combat Lab AI')+'</strong><div style="white-space:pre-wrap">'+(m.role==='assistant'?aiFormat(m.content):esc(m.content))+'</div></div>').join('')}
  show();$('ai-clear').onclick=()=>{aiMessages=[];show()};
  $('ai-send').onclick=async()=>{if(aiBusy)return;try{
  let url=new URL($('ai-endpoint').value.trim());if(url.protocol!=='https:'||!url.hostname.endsWith('.workers.dev')||url.pathname!=='/ask'||url.username||url.password||url.search||url.hash)throw Error('Enter your HTTPS workers.dev /ask endpoint');
