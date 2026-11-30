@@ -16,7 +16,9 @@ const gearMetrics=['HP','ATK','DEF','ATK pp','HP and DEF pp each','crit pp','phy
 function gearSwap(a,b){if(!gearItems[a]||!gearItems[b]||a[0]!==b[0])return null;return gearMetrics.map((metric,i)=>({metric,from:gearItems[a][i],to:gearItems[b][i],delta:round(gearItems[b][i]-gearItems[a][i]),evidence:'derived from observed item vectors',source:'EQUIPMENT_SWAP_DATA v1.0'}))}
 function milestones(slot,l){if(!gearMilestones[slot]||!Number.isInteger(l)||l<0||l>40)return null;let out={};gearMilestones[slot].forEach(([k,v],i)=>{out[k]=(out[k]||0)+(l>=10*(i+1)?v:0)});return out}
 function rows(series,levels,a,b,evidence,source){let i=levels.indexOf(a),j=levels.indexOf(b);return Object.entries(series).map(([metric,v])=>({metric,from:n(v[i])?v[i]:null,to:n(v[j])?v[j]:null,delta:n(v[i])&&n(v[j])?round(v[j]-v[i]):null,evidence:typeof evidence==='function'?evidence(i,j):evidence,source}))}
+function validLevel(key,v){if(!n(v)||v<0||!Number.isInteger(v))return false;if(key.endsWith('.stars'))return v<=5;if(key.startsWith('wingman.'))return v<=10;if(/\.(rifle|helmet|scope|vest)$/.test(key))return v<=40;return true}
 function effects(c,key,a,b,context={}){
+ if(!validLevel(key,a)||!validLevel(key,b))return [];
  if(!n(a)||!n(b))return [];
  let s=skill[key];if(s){if(context[key.split('.')[0]+'.stars']!==s.star)return [];return rows({[s.metric]:s.values},s.levels,a,b,(i,j)=>i<0||j<0?'unknown':s.evidence[i]===s.evidence[j]?s.evidence[i]:'mixed: '+s.evidence[i]+' / '+s.evidence[j],s.source)}
  if(key==='Carter.stars')return rows({'Hawkeye star ATK bonus pp':[3,3,6]},[3,4,5],a,b,'observed star description','HERO_STAR_ROADMAP v1.0');
@@ -28,6 +30,7 @@ function effects(c,key,a,b,context={}){
  return [];
 }
 function quote(c,key,a,b,context={}){
+ if((a!=null&&!validLevel(key,a))||(b!=null&&!validLevel(key,b)))return {status:'invalid value',cost:{},steps:[],missing:[key.endsWith('.stars')?'Hero stars must be a whole number from 0 to 5. Correct the saved build value.':'Value outside supported range. Correct the saved build value.']};
  if(!n(a)||!n(b)||!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||b-a>1000)return {status:'unknown',cost:{},steps:[],missing:['invalid or unknown level']};
  if(a===b)return {status:'complete',cost:{},steps:[],missing:[]};
  if(b<a)return {status:'not an upgrade',cost:{},steps:[],missing:['downgrade costs not modeled']};
@@ -35,7 +38,7 @@ function quote(c,key,a,b,context={}){
  while(at<b){let options=c.actions.filter(x=>x.field===key&&x.fromValue===at&&x.toValue>at&&x.toValue<=b&&Object.entries(x.requires||{}).every(([k,v])=>context[k]===v));
  // Exact prerequisites from catalog are preserved; no inference from unknown state.
  let end=options.some(x=>x.toValue===b)?b:at+1;let candidates=options.filter(x=>x.toValue===end);
- if(candidates.length!==1){missing.push(at+'→'+end+(candidates.length>1?' (ambiguous quotes)':' (missing quote or prerequisites)'));at=end;continue}
+ if(candidates.length!==1){if(candidates.length>1){missing.push(at+'→'+end+' (ambiguous quotes)');at=end;continue}let next=at+1;while(next<b&&!c.actions.some(x=>x.field===key&&x.fromValue===next))next++;missing.push(at+'→'+next+' (missing quote or prerequisites)');at=next;continue}
  let q=candidates[0];steps.push(q);if(!Object.keys(q.cost||{}).length||Object.values(q.cost||{}).some(v=>!n(v)||v<0))missing.push(at+'→'+end+' (incomplete cost)');
  for(let [k,v] of Object.entries(q.cost||{}))if(n(v)&&v>=0)cost[k]=round((cost[k]||0)+v);at=end;
  }
@@ -47,5 +50,5 @@ function wingmanAmp(name,a,b){if(!amp[name]||![a,b].every(v=>Number.isInteger(v)
 function totalQuotes(changes){let cost={},missing=[];for(const r of changes){if(r.quote.status==='not an upgrade')continue;for(const [k,v] of Object.entries(r.quote.cost))cost[k]=round((cost[k]||0)+v);if(r.quote.status!=='complete')missing.push(r.label+': '+r.quote.missing.join('; '))}return {cost,missing,status:missing.length?'partial / unknown':'complete for upward changes',steps:[]}}
 function conversion(raw,rate){return n(raw)&&n(rate)&&rate>=0&&rate<=1?round(raw*rate):null}
 function researchProgress(values){let levels=Array.from({length:23},(_,i)=>values['research.SS'+String(i+1).padStart(2,'0')]);if(levels.some((v,i)=>!Number.isInteger(v)||v<0||v>(i===22?1:10)))return null;let done=levels.reduce((a,b)=>a+b,0);return {done,max:221,percent:round(done/221*100),to40:Math.max(0,89-done),evidence:'estimated equal-weight level model; not verified game weighting'}}
-const api={effects,quote,compare,conversion,researchProgress,gearSwap,gearItems,wingmanAmp,totalQuotes};if(typeof module!=='undefined')module.exports=api;else root.CombatCalc=api;
+const api={effects,quote,compare,conversion,researchProgress,gearSwap,gearItems,wingmanAmp,totalQuotes,validLevel};if(typeof module!=='undefined')module.exports=api;else root.CombatCalc=api;
 })(typeof window!=='undefined'?window:globalThis);
